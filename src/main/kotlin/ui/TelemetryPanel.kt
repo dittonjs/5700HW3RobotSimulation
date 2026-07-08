@@ -22,6 +22,7 @@ class TelemetryPanel : VBox(6.0) {
     private val temperature = valueLabel()
     private val vision = valueLabel()
     private val line = valueLabel()
+    private val collision = valueLabel()
 
     init {
         padding = Insets(12.0)
@@ -33,6 +34,7 @@ class TelemetryPanel : VBox(6.0) {
             captioned("Temperature", temperature),
             captioned("Vision (color)", vision),
             captioned("Line L / C / R", line),
+            captioned("Collision", collision),
         )
     }
 
@@ -49,13 +51,17 @@ class TelemetryPanel : VBox(6.0) {
         robot.lineLeft.subscribe(Observer { refresh() })
         robot.lineCenter.subscribe(Observer { refresh() })
         robot.lineRight.subscribe(Observer { refresh() })
+        robot.collision.subscribe(Observer { hit -> collision.text = collisionText(hit) })
 
         // seed initial values
         sonar.text = "${(robot.sonar.reading ?: 0.0).toInt()}"
         temperature.text = "${(robot.temperature.reading ?: 0.0).toInt()}°"
         vision.text = colorName(robot.vision.reading)
+        collision.text = collisionText(robot.collision.reading == true)
         refresh()
     }
+
+    private fun collisionText(hit: Boolean) = if (hit) "⚠ CONTACT" else "clear"
 
     private fun colorName(c: Color?): String {
         if (c == null) return "—"

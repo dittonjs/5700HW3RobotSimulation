@@ -4,6 +4,7 @@ import command.RobotActuator
 import environment.Environment
 import geometry.Pose
 import geometry.Vector2
+import sensor.CollisionSensor
 import sensor.LineSensor
 import sensor.RobotSensors
 import sensor.Sensor
@@ -35,6 +36,10 @@ class Robot(
     override var rightTrackVelocity: Double = 0.0
         private set
 
+    /** True when the last [step] had its translation blocked by an obstacle or wall. */
+    var isColliding: Boolean = false
+        private set
+
     // Standard sensor suite. Line sensors are spread across the front for line-following.
     override val sonar = SonarSensor(mountForward = radius, maxRange = 320.0)
     override val vision = VisionSensor(mountForward = radius)
@@ -42,9 +47,10 @@ class Robot(
     override val lineLeft = LineSensor(mountForward = radius, mountLateral = 8.0)
     override val lineCenter = LineSensor(mountForward = radius, mountLateral = 0.0)
     override val lineRight = LineSensor(mountForward = radius, mountLateral = -8.0)
+    override val collision = CollisionSensor { isColliding }
 
     val sensors: List<Sensor<*>> =
-        listOf(sonar, vision, temperature, lineLeft, lineCenter, lineRight)
+        listOf(sonar, vision, temperature, lineLeft, lineCenter, lineRight, collision)
 
     override fun setTrackVelocities(left: Double, right: Double) {
         leftTrackVelocity = left.coerceIn(-maxTrackSpeed, maxTrackSpeed)
@@ -65,7 +71,8 @@ class Robot(
         )
 
         // Rotation always applies; translation is rejected if it would collide.
-        val nextPos = if (collides(candidate, env)) pose.position else candidate
+        isColliding = collides(candidate, env)
+        val nextPos = if (isColliding) pose.position else candidate
         pose = Pose(nextPos.x, nextPos.y, newHeading)
 
         updateSensors(env)

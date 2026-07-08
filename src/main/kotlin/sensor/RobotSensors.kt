@@ -14,4 +14,5 @@ interface RobotSensors {
     val lineLeft: Sensor<Boolean>
     val lineCenter: Sensor<Boolean>
     val lineRight: Sensor<Boolean>
+    val collision: Sensor<Boolean>
 }
