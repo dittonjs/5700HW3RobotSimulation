@@ -1,25 +1,29 @@
 package observer
 
 /**
- * Reusable base implementation of [Subject]. Concrete subjects (the sensors) extend this and
- * simply call [notifyObservers] when their value changes.
+ * Reusable base implementation of [Subject] — this is the heart of the Observer pattern, and it is
+ * yours to implement. Every sensor extends this class, so once it works, every sensor can be
+ * subscribed to.
  *
- * NOTE (assignment): in the student starter these three methods are left as TODOs — this is the
- * heart of the Observer pattern the students implement. This file is the reference implementation.
+ * TODO(student): give this class a collection of observers and implement the three methods:
+ *   - subscribe:       remember [observer] (avoid adding the same one twice)
+ *   - unsubscribe:     forget [observer]
+ *   - notifyObservers: call onUpdate(value) on every currently-subscribed observer
+ *
+ * Until you implement these, sensors still compute their readings but nothing is ever delivered —
+ * the telemetry panel stays blank and programs receive no callbacks.
  */
 abstract class AbstractSubject<T> : Subject<T> {
-    private val observers = mutableListOf<Observer<T>>()
 
     override fun subscribe(observer: Observer<T>) {
-        if (observer !in observers) observers.add(observer)
+        // TODO(student): remember this observer
     }
 
     override fun unsubscribe(observer: Observer<T>) {
-        observers.remove(observer)
+        // TODO(student): forget this observer
     }
 
     override fun notifyObservers(value: T) {
-        // iterate a copy so an observer may unsubscribe itself during notification
-        observers.toList().forEach { it.onUpdate(value) }
+        // TODO(student): deliver `value` to every subscribed observer via onUpdate(value)
     }
 }

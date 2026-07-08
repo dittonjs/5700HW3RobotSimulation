@@ -3,17 +3,13 @@ package ui
 import javafx.geometry.Insets
 import javafx.scene.control.Label
 import javafx.scene.layout.VBox
-import javafx.scene.paint.Color
 import model.Robot
-import observer.Observer
 
 /**
- * A live readout of the sensor values. Demonstrates the *consumer* side of the Observer pattern:
- * each label is driven by an [Observer] subscribed to a sensor Subject, so the panel updates when
- * (and only when) a reading changes.
+ * A live readout of the sensor values — the *consumer* side of the Observer pattern.
  *
- * NOTE (assignment): [bindTo] is where students subscribe their observers. In the reference
- * solution it wires one observer per sensor.
+ * The layout (labels) is provided. Making it live is your job: in [bindTo] you subscribe an
+ * observer to each sensor so the matching label updates when the sensor reports a reading.
  */
 class TelemetryPanel : VBox(6.0) {
 
@@ -36,34 +32,19 @@ class TelemetryPanel : VBox(6.0) {
         )
     }
 
-    /** Subscribe fresh observers to the given robot's sensors (call whenever the robot is replaced). */
+    /**
+     * Subscribe observers to the given robot's sensors so the labels update live. Called whenever
+     * the robot is (re)created — on startup, environment change, and reset.
+     *
+     * TODO(student): subscribe an observer to each sensor and update the matching label, e.g.:
+     * You can change the text of one of the Labels above by modifying the `text` property,
+     * e.g: `vision.text = "The new text to display"`
+     *
+     * The labels (`sonar`, `temperature`, `vision`, `line`) are ready to write to. Until you do
+     * this, they stay "—". (This depends on your Observer pattern working — see AbstractSubject.)
+     */
     fun bindTo(robot: Robot) {
-        robot.sonar.subscribe(Observer { v -> sonar.text = "${v.toInt()}" })
-        robot.temperature.subscribe(Observer { v -> temperature.text = "${v.toInt()}°" })
-        robot.vision.subscribe(Observer { c -> vision.text = colorName(c) })
-        // one observer watches the center line sensor; L/R are folded in for a compact display
-        val refresh = {
-            fun mark(b: Boolean?) = if (b == true) "●" else "○"
-            line.text = "${mark(robot.lineLeft.reading)} ${mark(robot.lineCenter.reading)} ${mark(robot.lineRight.reading)}"
-        }
-        robot.lineLeft.subscribe(Observer { refresh() })
-        robot.lineCenter.subscribe(Observer { refresh() })
-        robot.lineRight.subscribe(Observer { refresh() })
-
-        // seed initial values
-        sonar.text = "${(robot.sonar.reading ?: 0.0).toInt()}"
-        temperature.text = "${(robot.temperature.reading ?: 0.0).toInt()}°"
-        vision.text = colorName(robot.vision.reading)
-        refresh()
-    }
-
-    private fun colorName(c: Color?): String {
-        if (c == null) return "—"
-        return when {
-            c.red > 0.55 && c.green < 0.4 && c.blue < 0.4 -> "RED"
-            c.brightness > 0.75 -> "light"
-            else -> "floor"
-        }
+        // TODO(student): subscribe observers to robot's sensors (see the doc comment above).
     }
 
     private fun captioned(caption: String, value: Label): VBox =

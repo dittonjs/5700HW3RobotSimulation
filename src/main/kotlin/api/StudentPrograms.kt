@@ -1,20 +1,20 @@
 package api
 
-import programs.BallFinderProgram
-import programs.HotSpotSeekerProgram
-import programs.LineFollowerProgram
-
 /**
- * The one place programs are registered with the system. Each registered program shows up in the
+ * The one place programs are registered with the system. Each program you register shows up in the
  * "Program" dropdown and can be launched with "Run Program".
  *
- * NOTE (assignment): in the student starter this body is empty (a TODO). The programs below are the
- * reference solution's programs, registered here so the app is fully playable.
+ * TODO(student): write one or more [RobotProgram] implementations. Each one, in `startProgram`,
+ * subscribes to the sensors it needs (`robot.sensors.…`) and issues commands in the observer
+ * callbacks; in `stopProgram` it unsubscribes and stops the robot. Then register them here, e.g.:
+ *
+ *     registry.register(MyLineFollowerProgram())
+ *     registry.register(MyBallFinderProgram())
+ *
+ * Until you register a program, the dropdown shows "(no programs registered)".
  */
 object StudentPrograms {
     fun registerAll(registry: ProgramRegistry) {
-        registry.register(LineFollowerProgram())
-        registry.register(HotSpotSeekerProgram())
-        registry.register(BallFinderProgram())
+        // TODO(student): register your RobotProgram implementations here.
     }
 }

@@ -1,7 +1,6 @@
 package ui
 
 import api.RobotApi
-import command.SetTrackVelocitiesCommand
 import environment.Environment
 import javafx.geometry.Insets
 import javafx.geometry.Pos
@@ -12,11 +11,11 @@ import javafx.scene.layout.HBox
 import javafx.scene.layout.VBox
 
 /**
- * Manual controller. Each button builds a command (against [api].actuator) and submits it through
- * the RobotApi, so manual driving shares the same undoable action path as an autonomous program.
+ * Manual controller. Each drive button should build one of YOUR command classes and submit it
+ * through the [RobotApi] — so manual driving shares the same undoable action path as a program.
  *
- * NOTE (assignment): in the student starter the button handlers are TODOs and no concrete commands
- * exist yet — students design the commands and wire them here. This is the reference wiring.
+ * The layout, the environment selector, and Undo / Redo / Reset are provided. Wiring the five drive
+ * buttons (and the keyboard, in RobotSimulationApp) to your commands is your job — see [drive].
  */
 class ControlPanel(
     private val api: RobotApi,
@@ -63,8 +62,12 @@ class ControlPanel(
         children.addAll(envBox, driveBox)
     }
 
-    private fun drive(left: Double, right: Double) =
-        api.perform(SetTrackVelocitiesCommand(api.actuator, left, right))
+    private fun drive(left: Double, right: Double) {
+        // TODO(student): build one of YOUR Command classes for this action and run it via the API:
+        //     api.perform(MySetVelocityCommand(api.actuator, left, right))
+        // `left` / `right` are the intended track velocities for the button that was pressed
+        // (e.g. Forward = (speed, speed), Left = (turn, -turn)). Design whatever command set you like.
+    }
 
     private fun button(text: String, action: () -> Unit) =
         Button(text).apply { setOnAction { action() } }
