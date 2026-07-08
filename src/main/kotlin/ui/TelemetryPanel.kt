@@ -18,6 +18,7 @@ class TelemetryPanel : VBox(6.0) {
     private val temperature = valueLabel()
     private val vision = valueLabel()
     private val line = valueLabel()
+    private val collision = valueLabel()
 
     init {
         padding = Insets(12.0)
@@ -29,6 +30,7 @@ class TelemetryPanel : VBox(6.0) {
             captioned("Temperature", temperature),
             captioned("Vision (color)", vision),
             captioned("Line L / C / R", line),
+            captioned("Collision", collision),
         )
     }
 
@@ -40,8 +42,9 @@ class TelemetryPanel : VBox(6.0) {
      * You can change the text of one of the Labels above by modifying the `text` property,
      * e.g: `vision.text = "The new text to display"`
      *
-     * The labels (`sonar`, `temperature`, `vision`, `line`) are ready to write to. Until you do
-     * this, they stay "—". (This depends on your Observer pattern working — see AbstractSubject.)
+     * The labels (`sonar`, `temperature`, `vision`, `line`, `collision`) are ready to write to.
+     * Until you do this, they stay "—". (This depends on your Observer pattern working — see
+     * AbstractSubject.)
      */
     fun bindTo(robot: Robot) {
         // TODO(student): subscribe observers to robot's sensors (see the doc comment above).

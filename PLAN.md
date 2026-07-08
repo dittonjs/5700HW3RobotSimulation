@@ -214,6 +214,7 @@ interface RobotSensors {
     val lineLeft: Sensor<Boolean>
     val lineCenter: Sensor<Boolean>
     val lineRight: Sensor<Boolean>
+    val collision: Sensor<Boolean>   // true while the robot is bumping an obstacle/wall
 }
 
 // api/RobotApi.kt  (PROVIDED) — the application interface students call
@@ -397,11 +398,12 @@ src/main/kotlin/
 
   sensor/
     Sensor.kt                     [P] abstract Sensor<T>: computes reading; notifies every tick
-    RobotSensors.kt               [P] the suite a program subscribes to (sonar/vision/temp/3×line)
+    RobotSensors.kt               [P] the suite a program subscribes to (sonar/vision/temp/3×line/collision)
     SonarSensor.kt                [P] distance to nearest obstacle OR outer wall (raycast) → Double
     VisionSensor.kt               [P] forward "camera": color of nearest thing ahead → Color
     TemperatureSensor.kt          [P] temperature at mount → Double
     LineSensor.kt                 [P] over-line detection → Boolean
+    CollisionSensor.kt            [P] bump sensor: robot blocked by obstacle/wall → Boolean
 
   observer/                       ── OBSERVER PATTERN ──
     Observer.kt                   [P] fun interface Observer<T>

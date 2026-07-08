@@ -45,6 +45,18 @@ class SensorTest {
         assertTrue(abs(d - 84.0) < 2.0, "sonar=$d")
     }
 
+    @Test
+    fun `collision sensor fires while the robot drives into a wall`() {
+        val env = EmptyRoom()
+        val robot = Robot(env.startPose(), radius = 16.0) // (100,250) facing the -x wall
+        robot.updateSensors(env)
+        assertEquals(false, robot.collision.reading, "should start clear")
+
+        robot.setTrackVelocities(100.0, 100.0) // drive into the wall
+        repeat(90) { robot.step(1.0 / 60.0, env) }
+        assertEquals(true, robot.collision.reading, "should be blocked at the wall")
+    }
+
     private class HeatWorld : AbstractEnvironment() {
         override val name = "heat"
         override val bounds = Rectangle(0.0, 0.0, 2000.0, 2000.0)
